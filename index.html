@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Dine-O-Bot cook-along page template. One page per week, three menus.
+     Generated weekly by the Sunday pipeline; placeholders {{...}} filled per menu.
+     Requirements: large type, tappable ingredient checklist, step timers,
+     no login, phone-on-counter friendly, screen wake-lock while cooking. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dine-O-Bot — Test week</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;padding:20px;font-size:20px;line-height:1.5;color:#111;background:#fff}
+ h1{font-size:28px} h2{font-size:26px;margin-top:48px} .meta{color:#444;font-size:18px}
+ label{display:block;padding:10px 0;border-bottom:1px solid #ddd;cursor:pointer}
+ input[type=checkbox]{width:26px;height:26px;vertical-align:middle;margin-right:12px}
+ input:checked+span{text-decoration:line-through;color:#888}
+ ol li{margin:18px 0} button.timer{font-size:18px;padding:8px 16px;border-radius:10px;border:2px solid #111;background:#fff;cursor:pointer}
+ button.timer.running{background:#111;color:#fff}
+ @media (prefers-color-scheme:dark){body{background:#111;color:#f2f2f2}.meta{color:#bbb}label{border-color:#333}button.timer{background:#111;color:#fff;border-color:#fff}button.timer.running{background:#fff;color:#111}}
+</style></head><body>
+<h1>Dine-O-Bot · Test week</h1>
+<!-- Repeat per menu: -->
+<section id="Monday">
+ <h2>Monday — Mackerel coconut curry with roasted cauliflower</h2>
+ <p class="meta">@runandeatwithjack · 30 min total (15 min active) · — kcal · — g protein · for two · <a href="https://www.instagram.com/reel/DTm_2DJDeov/">watch reel</a></p>
+ <h3>Ingredients</h3>
+ <!-- <label><input type="checkbox"><span>250 g courgettes</span></label> ... -->
+ <label><input type="checkbox"><span>2 tins mackerel</span></label><label><input type="checkbox"><span>2 cauliflower slices</span></label><label><input type="checkbox"><span>160 g onion</span></label><label><input type="checkbox"><span>40 g ginger</span></label><label><input type="checkbox"><span>400 ml coconut milk</span></label><label><input type="checkbox"><span>100-160 g basmati rice</span></label><label><input type="checkbox"><span>2 limes</span></label><label><input type="checkbox"><span>Coriander</span></label>
+ <h3>Method</h3>
+ <ol><li>Heat oven to 180°C, roast cauliflower. <button class="timer" data-min="25">Start 25:00</button></li><li>Temper mustard seeds and curry leaves.</li><li>Soften onion, garlic, chilli and ginger.</li><li>Add coconut milk, simmer, fold in mackerel and lime.</li><li>Serve over rice.</li></ol>
+ <!-- Timer step example: <li>Bake 25 min. <button class="timer" data-min="25">Start 25:00</button></li> -->
+</section>
+<script>
+let wake; async function keepAwake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('click',e=>{keepAwake();
+ const b=e.target.closest('button.timer'); if(!b)return;
+ let s=+b.dataset.min*60; b.classList.add('running'); clearInterval(b._t);
+ b._t=setInterval(()=>{s--; b.textContent=s>0?`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'Done!';
+  if(s<=0){clearInterval(b._t); b.classList.remove('running'); navigator.vibrate&&navigator.vibrate([300,100,300]);}},1000);});
+</script></body></html>
