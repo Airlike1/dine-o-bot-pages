@@ -108,7 +108,10 @@ function show(){const id=(location.hash||'').slice(1);const secs=[...document.qu
   el&&el.scrollIntoView({behavior:'smooth',block:'start'});});}
 addEventListener('hashchange',show);show();
 document.getElementById('aa').onclick=()=>document.body.classList.toggle('big');
-let wake;async function keepAwake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+let wake;async function keepAwake(){if(!('wakeLock' in navigator)||document.visibilityState!=='visible')return;
+ try{if(wake&&!wake.released)return;wake=await navigator.wakeLock.request('screen');
+  wake.addEventListener('release',()=>{wake=null;});}catch(e){}}
+keepAwake();document.addEventListener('visibilitychange',keepAwake);
 document.addEventListener('click',e=>{keepAwake();
  const t=e.target.closest('.t,.items');if(t&&e.target.tagName!=='INPUT')t.classList.toggle('open');
  const li=e.target.closest('ol li');const b=e.target.closest('button.timer');
