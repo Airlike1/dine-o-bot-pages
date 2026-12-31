@@ -78,7 +78,7 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:12px 0 0}
 </style></head><body><div class="wrap">
 <header><h1>🍽 Dine-O-Bot</h1><p class="sub">Woche ab 28. Dezember · gesund, leicht, pescetarisch · für zwei</p></header>
 <nav><a href="#mittwoch">Mi.</a><a href="#freitag">Fr.</a><a href="#sammlung">♥ Sammlung</a></nav>
-<section id="mittwoch"><span class="day">Mittwoch</span>
+<section id="mittwoch" data-date="2026-12-30"><span class="day">Mittwoch</span>
 <h2>Butterbohnen mit roten Peperoni und geschmortem Lauch</h2>
 <p class="meta">@craigamorrison · <a href="https://www.instagram.com/reel/DUBjVrCDHX3/">Reel ansehen ↗</a></p>
 <div class="chips"><span class="chip">⏱ 45 Min.</span><span class="chip">25 Min. aktiv</span><span class="chip">🔥 15 Min. Ofen</span><span class="chip">24 g Eiweiss</span></div>
@@ -90,7 +90,7 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:12px 0 0}
 <textarea rows="2" placeholder="Idee fürs nächste Mal …"></textarea>
 <div class="keep"><button type="button" class="k on">♥ Behalten</button><button type="button" class="sk">Überspringen</button></div>
 <button type="button" class="send">Bewertung an Dine-O-Bot senden</button></div></section>
-<section id="freitag"><span class="day">Freitag</span>
+<section id="freitag" data-date="2027-01-01"><span class="day">Freitag</span>
 <h2>Butter-Curry mit glasiertem Austernpilz</h2>
 <p class="meta">@nomeatdisco · <a href="https://www.instagram.com/reel/DWtRGYQILoc/">Reel ansehen ↗</a></p>
 <div class="chips"><span class="chip">⏱ 40 Min.</span><span class="chip">30 Min. aktiv</span></div>
@@ -107,7 +107,9 @@ footer{color:var(--ink3);font-size:12px;text-align:center;padding:12px 0 0}
 <p class="rtags">Bohnen · Peperoni · Lauch · lecker · sättigend · würzig · wieder machen</p>
 <p class="rnote">💡 Ohne Chilis (sogar milde Chilis im Coop sind zu scharf)</p></article></section><div class="bar"><a href="#zutaten">Zutaten</a><a href="#einkauf">Einkauf</a><a href="#schritte">Schritte</a><button id="aa">Aa</button></div><footer>Dine-O-Bot · neue Menüs jeden Sonntag</footer><script>
 function show(){const id=(location.hash||'').slice(1);const secs=[...document.querySelectorAll('section')];
- const cur=secs.find(s=>s.id===id)||secs[0];secs.forEach(s=>s.classList.toggle('on',s===cur));
+ const today=new Date();const t=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ const next=secs.find(s=>s.dataset.date&&s.dataset.date>=t)||secs.find(s=>s.id==='sammlung')||secs[0];
+ const cur=secs.find(s=>s.id===id)||next;secs.forEach(s=>s.classList.toggle('on',s===cur));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id));
  document.querySelectorAll('.bar a').forEach(a=>a.onclick=e=>{e.preventDefault();
   const el=cur.querySelector(a.getAttribute('href').slice(1)==='zutaten'?'.z':a.getAttribute('href').slice(1)==='einkauf'?'.e':'.s');
